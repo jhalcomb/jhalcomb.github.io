@@ -5,28 +5,26 @@ A polished, lightweight website for **jHal Labs**, ready for **GitHub Pages**. T
 ## What you get
 
 - **Home page:** jHal Labs branding, games, studio information, responsive mobile navigation.
-- **Games:** NineRally Sudoku, WordSearch Rally, Word Scramble Rally.
+- **Games:** NineRally Sudoku, WordSearch Rally, Word Scramble Rally, Dice Rally.
 - **Game-specific privacy policy URLs** for Apple's App Store Connect.
 - **Support page** with contact and a few FAQs.
 - Custom SVG favicon and graceful 404 page.
 
 ## IMPORTANT — do these steps before publishing or submitting an app
 
-### 1. Add your support email
+### 1. Verify your support email
 
-Once you create your new jHal Labs email address, search for this exact text in the downloaded files and replace it with the real address:
+The site uses the jHal Labs support email already shown on the Support page:
 
-`REPLACE_WITH_YOUR_SUPPORT_EMAIL`
+`jhallabssoftware@gmail.com`
 
-You will find it on the Support page and the three individual privacy pages. You can open each HTML file in a text editor (VS Code, for example) and use Find/Replace across files.
-
-**Do not submit the pages to Apple with the placeholder left in place.**
+This address is now used on the Support page and all four privacy policies. Confirm it is the correct active support inbox before publishing. If it changes, use Find/Replace across the HTML files.
 
 ### 2. Review the privacy policies against the actual release builds
 
-The policies are **drafts based on the intended local-multiplayer setup**, not audited statements. I did not inspect the final app binaries or all dependencies while preparing this website. Before publishing, confirm all claims, particularly:
+The policies are **drafts based on the intended gameplay and local-multiplayer setup**, not audited statements. I did not inspect the final app binaries or all dependencies while preparing this website. Before publishing, confirm all claims, particularly:
 
-- Whether display names, local network info, gameplay states, or device identifiers are shared.
+- Whether display names, local network info, gameplay states, or device identifiers are shared, including Dice Rally roll and scoring information.
 - Whether there are ads, analytics, crash reporting SDKs, Game Center, iCloud, or other third-party services.
 - Whether any gameplay or user data is transmitted to a server.
 - Whether local data persists after uninstall or through cloud backup.
@@ -37,17 +35,17 @@ Update the policies and **App Store Connect App Privacy questionnaire** so they 
 
 ### 3. Update the game release status
 
-The homepage says the three games are **coming soon** and does **not** link to App Store listings. Once a game is live, edit `index.html` to replace its `App Store release coming soon` label with an actual App Store link. Never guess an App Store listing URL before it exists.
+The homepage says the four games are **coming soon** and does **not** link to App Store listings. Once a game is live, edit `index.html` to replace its `App Store release coming soon` label with an actual App Store link. Never guess an App Store listing URL before it exists.
 
 ## Publish to GitHub Pages — easiest option
 
-If your new GitHub username is `jhallabs`, use the repository name **`jhallabs.github.io`**. If your actual username is different, substitute **`YOUR-USERNAME.github.io`** in the steps below. The username is not the app name; GitHub uses it to determine the personal Pages URL.
+This archive comes from **`jhalcomb.github.io`**. If your GitHub username is `jhalcomb`, the Pages repository should be named **`jhalcomb.github.io`**. GitHub uses the username to determine the personal Pages URL.
 
-1. Sign in to your new GitHub account and create a **public** repository named `YOUR-USERNAME.github.io`.
+1. Use your existing GitHub repository `jhalcomb.github.io` (or create it if needed).
 2. Upload the **contents** of this website folder to the repository root, so `index.html`, `privacy/`, `support/` and `assets/` are at the top level (not inside another folder).
-3. Open the repository's **Settings → Pages**.
-4. In **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/(root)**. Click **Save**.
-5. After GitHub publishes, your site is available at `https://YOUR-USERNAME.github.io/` (assuming this is a user Pages repository). Site deployment can take several minutes.
+3. The repository already includes `.github/workflows/static.yml`, which deploys the site when you push to `main`. Open **Settings → Pages** and use **GitHub Actions** as the build/deployment source.
+4. Commit and push the changes to `main`; the included Pages workflow publishes them.
+5. After GitHub publishes, your site is available at `https://jhalcomb.github.io/` (assuming this is a user Pages repository). Site deployment can take several minutes.
 
 Official GitHub documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
@@ -57,13 +55,14 @@ If you later register `jhallabs.com` or another domain, you can configure a **cu
 
 ## Enter these links in App Store Connect
 
-Substitute `YOUR-USERNAME` with the actual GitHub username. You must publish the site before the links will work.
+The links below use your `jhalcomb.github.io` GitHub Pages domain. You must publish the site before the links will work.
 
 | App | Privacy Policy URL |
 | --- | --- |
-| NineRally Sudoku | `https://YOUR-USERNAME.github.io/privacy/ninerally-sudoku.html` |
-| WordSearch Rally | `https://YOUR-USERNAME.github.io/privacy/wordsearch-rally.html` |
-| Word Scramble Rally | `https://YOUR-USERNAME.github.io/privacy/word-scramble-rally.html` |
+| NineRally Sudoku | `https://jhalcomb.github.io/privacy/ninerally-sudoku.html` |
+| WordSearch Rally | `https://jhalcomb.github.io/privacy/wordsearch-rally.html` |
+| Word Scramble Rally | `https://jhalcomb.github.io/privacy/word-scramble-rally.html` |
+| Dice Rally | `https://jhalcomb.github.io/privacy/dice-rally.html` |
 
 In **App Store Connect → [app] → App Privacy → Edit (Privacy Policy)**, enter that game's URL. Apple also expects a privacy policy link **inside the app**, so add a small link in each game's Settings, About, or Help screen pointing to the same public URL. Verify your policies are accurate before entering the URLs.
 
@@ -84,7 +83,7 @@ Then open http://localhost:8000/ and check the mobile layout (in your browser's 
 ```text
 index.html
 404.html
-.nojekyll
+.github/workflows/static.yml
 assets/
   styles.css
   app.js
@@ -94,6 +93,7 @@ privacy/
   ninerally-sudoku.html
   wordsearch-rally.html
   word-scramble-rally.html
+  dice-rally.html
 support/
   index.html
 README.md
