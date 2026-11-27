@@ -35,7 +35,7 @@ Update the policies and **App Store Connect App Privacy questionnaire** so they 
 
 ### 3. Update the game release status
 
-The homepage says the four games are **coming soon** and does **not** link to App Store listings. Once a game is live, edit `index.html` to replace its `App Store release coming soon` label with an actual App Store link. Never guess an App Store listing URL before it exists.
+The homepage links to the [DiceRally App Store listing](https://apps.apple.com/us/app/dicerally/id6838151078). When another game goes live, replace its `App Store release coming soon` label in `index.html` with its verified App Store link.
 
 ## Publish to GitHub Pages — easiest option
 
