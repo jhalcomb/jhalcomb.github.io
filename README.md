@@ -16,7 +16,7 @@ A polished, lightweight website for **jHal Labs**, ready for **GitHub Pages**. T
 
 The site uses the jHal Labs support email already shown on the Support page:
 
-`jhallabssoftware@gmail.com`
+`support@jhallabs.com`
 
 This address is now used on the Support page and all four privacy policies. Confirm it is the correct active support inbox before publishing. If it changes, use Find/Replace across the HTML files.
 
